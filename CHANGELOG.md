@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-09-21
+### Added
+- A `remote_audio` media type on Drupal core's oEmbed source, for audio hosted on an
+  external service. Mirrors `remote_video`, with a `field_media_oembed_audio` field,
+  default and media library form and view displays, and the per-role permissions.
+### Fixed
+- Correct the oEmbed provider names. `Mixcloud` is registered as `MixCloud`, so that
+  entry could never resolve. The type now lists SoundCloud, Spotify, MixCloud,
+  Apple Podcasts, Acast, Audioboom, Simplecast and Spreaker.
+- Set `strict: false`, so the recipe applies to a site that already carries media
+  configuration.
+### Changed
+- Pin the `drupal/varbase_media` dependency to `~11.0.0` for the release.
+- Update the version badge to `1.0.1` in `README.md`.
+- List remote audio in the README media types.
+
 ## [1.0.0] - 2026-09-06
 ### Changed
 - Release the Varbase Media Base recipe as stable 1.0.0 with the Varbase 11.0.0 suite.
@@ -43,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release of the Varbase Media Base recipe.
 
-[Unreleased]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.1...1.0.x
+[1.0.1]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0...1.0.1
 [1.0.0]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0-rc2...1.0.0
 [1.0.0-rc2]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0-rc1...1.0.0-rc2
 [1.0.0-rc1]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0-beta1...1.0.0-rc1
