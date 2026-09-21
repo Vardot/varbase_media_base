@@ -9,7 +9,7 @@ field_name: field_media_oembed_audio
 entity_type: media
 bundle: remote_audio
 label: 'Audio URL'
-description: 'The address of the episode on SoundCloud, Spotify or Mixcloud.'
+description: 'The address of the episode on SoundCloud, Spotify, Apple Podcasts or another supported service.'
 required: true
 translatable: true
 default_value: {  }
