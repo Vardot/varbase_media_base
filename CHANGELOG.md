@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-10-09
+### Added
+- Carry the media setup the removed `drupal_cms_media` recipe used to provide: the SVG
+  image and document media types, responsive image styles and media view modes, the
+  focal point widget, bulk upload, file delete and the media ECA models.
+- Require `drupal/drupal_cms_helper`, `drupal/eca`, `drupal/media_file_delete`,
+  `drupal/media_library_bulk_upload`, `drupal/modeler_api`, `drupal/svg_image` and
+  `drupal/token`, so existing sites keep those modules.
+### Changed
+- Pin the `drupal/varbase_media` dependency to `~11.0.0` for the release.
+- Update the version badge to `1.0.2` in `README.md`.
+
 ## [1.0.1] - 2026-09-21
 ### Added
 - A `remote_audio` media type on Drupal core's oEmbed source, for audio hosted on an
@@ -59,7 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial release of the Varbase Media Base recipe.
 
-[Unreleased]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.1...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.2...1.0.x
+[1.0.2]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.1...1.0.2
 [1.0.1]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0...1.0.1
 [1.0.0]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0-rc2...1.0.0
 [1.0.0-rc2]: https://git.drupalcode.org/project/varbase_media_base/-/compare/1.0.0-rc1...1.0.0-rc2
