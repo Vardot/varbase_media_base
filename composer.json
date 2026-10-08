@@ -26,6 +26,13 @@
     "drupal/media_library_edit": "~3",
     "drupal/crop": "~2",
     "drupal/focal_point": "~2",
+    "drupal/drupal_cms_helper": "~2",
+    "drupal/eca": "~3",
+    "drupal/media_file_delete": "~1",
+    "drupal/media_library_bulk_upload": "~1",
+    "drupal/modeler_api": "~1",
+    "drupal/svg_image": "~3.1",
+    "drupal/token": "~1",
     "drupal/varbase_media": "11.0.x-dev",
     "vardot/dropzone": "^5.9.3"
   },

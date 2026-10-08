@@ -2,7 +2,9 @@ name: Varbase Media Base
 description: A base recipe to install core media modules and apply default Varbase media configurations including media library, focal point, and media types.
 type: Varbase Media
 recipes:
+  - core/recipes/content_editor_role
   - core/recipes/audio_media_type
+  - core/recipes/document_media_type
   - core/recipes/image_media_type
   - core/recipes/local_video_media_type
   - core/recipes/remote_video_media_type
@@ -29,9 +31,56 @@ install:
   - views_bulk_edit
   - varbase_media
   - canvas
+  # The media setup drupal_cms_media used to provide: SVG images, responsive
+  # image styles and view modes, bulk upload and file deletion. That recipe was
+  # removed from Drupal CMS 2.2 and its last release requires Tagify 1, which
+  # no longer installs beside Drupal CMS.
+  - drupal_cms_helper
+  - eca_base
+  - eca_config
+  - eca_render
+  - eca_ui
+  - eca_user
+  - media_file_delete
+  - media_library_bulk_upload
+  - modeler_api
+  - responsive_image
+  - svg_image
+  - token
 config:
   strict: false
+  import:
+    focal_point: '*'
   actions:
+    core.entity_form_display.media.*.*:
+      setComponent:
+        name: name
+        options:
+          type: string_textfield
+          weight: -5
+      hideComponent: path
+    core.entity_form_display.media.image.*:
+      setComponent:
+        name: field_media_image
+        options:
+          type: image_focal_point
+          weight: 1
+          settings:
+            progress_indicator: throbber
+            preview_image_style: media_library
+            preview_link: true
+            offsets: '50,50'
+    core.entity_view_display.media.image.media_library:
+      setComponent:
+        name: thumbnail
+        options:
+          settings:
+            image_style: media_library_square_thumbnail
+    file.settings:
+      simpleConfigUpdate:
+        filename_sanitization.replace_whitespace: true
+    views.view.files:
+      disable: {}
     core.entity_view_display.media.image.large:
       setComponent:
         name: field_media_image
@@ -224,6 +273,8 @@ config:
             image_loading:
               attribute: lazy
           third_party_settings: {}
+    user.role.authenticated:
+      grantPermission: 'delete own files'
     user.role.content_editor:
       grantPermissions:
         - 'delete own files'
